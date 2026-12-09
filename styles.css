@@ -32,3 +32,6 @@
   .milestone-help{font-size:.9rem}
   #resetMilestone{font-size:.75rem;padding:9px 8px}
 }
+
+/* Heure des événements */
+.event-card .event-time{display:inline-block;margin:0 0 9px;padding:5px 9px;border-radius:8px;background:var(--pink-light);color:var(--red-dark);font-size:.88rem;font-weight:700}
