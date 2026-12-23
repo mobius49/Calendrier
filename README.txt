@@ -1,3 +1,7 @@
+Version 4
+- Numérotation des semaines de S0 à S41.
+- Repère flottant semaine/jour au format Sxx + x j, actualisé quotidiennement.
+
 CALENDRIER — PWA
 
 Contenu :

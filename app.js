@@ -19,6 +19,20 @@ function validState(data){
     Array.isArray(data.events) && data.events.every(e=>e.id&&e.date&&e.title) &&
     (!data.milestone || (/^\d{4}-\d{2}-\d{2}$/.test(data.milestone.date) && typeof (data.milestone.text||"")==="string"));
 }
+function updateWeekProgress(){
+  const indicator=$("weekProgress");
+  if(!state){indicator.hidden=true;return;}
+  const start=fromKey(state.startDate);
+  const today=dateKey(new Date());
+  const todayIndex=Math.floor((fromKey(today)-start)/86400000);
+  updateWeekProgress();
+  if(todayIndex<0||todayIndex>=294){indicator.hidden=true;return;}
+  const week=Math.floor(todayIndex/7);
+  const day=todayIndex%7;
+  indicator.textContent=`S${week} + ${day} j`;
+  indicator.hidden=false;
+}
+
 function showCalendar({scrollToCurrent=false}={}){
   $("startScreen").hidden=true;$("calendarScreen").hidden=false;$("toolbar").hidden=false;$("addEventBtn").hidden=false;
   const start=fromKey(state.startDate), end=addDays(start,293), milestone=getMilestone();
@@ -51,7 +65,7 @@ function showCalendar({scrollToCurrent=false}={}){
       cell.setAttribute("aria-label",`${fmt(date)}${isMilestone?`: Repère J+280${milestone.text?`: ${milestone.text}`:""}`:""}${events.length?`: ${events.map(e=>e.title).join(", ")}`:""}`);
       row.appendChild(cell);
     }
-    const number=document.createElement("div");number.className="week-number"+(currentWeek?" current-week-number":"");number.textContent=`S${w+1}`;row.appendChild(number);weeks.appendChild(row);
+    const number=document.createElement("div");number.className="week-number"+(currentWeek?" current-week-number":"");number.textContent=`S${w}`;row.appendChild(number);weeks.appendChild(row);
   }
   if(scrollToCurrent){
     const currentWeekIndex=Math.min(41,Math.max(0,Math.floor(todayIndex/7)));
@@ -67,7 +81,7 @@ function showCalendar({scrollToCurrent=false}={}){
   }
 }
 function openStart(){
-  state=null;$("calendarScreen").hidden=true;$("toolbar").hidden=true;$("addEventBtn").hidden=true;$("startScreen").hidden=false;
+  state=null;$("calendarScreen").hidden=true;$("toolbar").hidden=true;$("addEventBtn").hidden=true;$("weekProgress").hidden=true;$("startScreen").hidden=false;
   $("startDate").value=dateKey(new Date());
 }
 function beginCalendar(date){state={version:1,startDate:date,events:[],milestone:{date:dateKey(addDays(fromKey(date),280)),text:""}};saveLocal();showCalendar({scrollToCurrent:true});}
@@ -136,3 +150,6 @@ if(stored){try{
   else openStart();
 }catch(e){openStart();}}else openStart();
 if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+
+// Actualise le repère semaine/jour même si le calendrier reste ouvert.
+setInterval(updateWeekProgress,60000);
