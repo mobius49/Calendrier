@@ -25,7 +25,6 @@ function updateWeekProgress(){
   const start=fromKey(state.startDate);
   const today=dateKey(new Date());
   const todayIndex=Math.floor((fromKey(today)-start)/86400000);
-  updateWeekProgress();
   if(todayIndex<0||todayIndex>=294){indicator.hidden=true;return;}
   const week=Math.floor(todayIndex/7);
   const day=todayIndex%7;
@@ -79,6 +78,7 @@ function showCalendar({scrollToCurrent=false}={}){
       window.scrollTo({top:Math.max(0,top),behavior:"auto"});
     });
   }
+  updateWeekProgress();
 }
 function openStart(){
   state=null;$("calendarScreen").hidden=true;$("toolbar").hidden=true;$("addEventBtn").hidden=true;$("weekProgress").hidden=true;$("startScreen").hidden=false;

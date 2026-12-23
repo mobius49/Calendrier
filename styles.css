@@ -40,3 +40,6 @@
 /* Repère flottant de progression semaine / jour */
 .floating-week-progress{position:fixed;left:max(20px,calc((100vw - 1250px)/2 + 22px));bottom:max(20px,env(safe-area-inset-bottom));min-height:58px;display:flex;align-items:center;padding:0 16px;border:1px solid #e5c7ce;border-radius:16px;background:#fff;color:var(--red-dark);font-size:.92rem;font-weight:750;letter-spacing:.01em;box-shadow:0 7px 22px #762b3920;z-index:5;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:650px){.floating-week-progress{left:15px;bottom:max(16px,env(safe-area-inset-bottom));min-height:54px;padding:0 13px;border-radius:15px;font-size:.86rem}}
+
+/* Le repère doit rester masqué tant que le calendrier n’est pas affiché. */
+.floating-week-progress[hidden]{display:none!important}
