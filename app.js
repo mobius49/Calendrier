@@ -21,11 +21,15 @@ function validState(data){
 }
 function updateWeekProgress(){
   const indicator=$("weekProgress");
-  if(!state){indicator.hidden=true;return;}
-  const start=fromKey(state.startDate);
-  const today=dateKey(new Date());
-  const todayIndex=Math.floor((fromKey(today)-start)/86400000);
-  if(todayIndex<0||todayIndex>=294){indicator.hidden=true;return;}
+  if(!indicator) return;
+  if(!state || $("calendarScreen").hidden){indicator.hidden=true;return;}
+  // Comparaison en jours UTC pour éviter les décalages liés aux changements d'heure.
+  const [sy,sm,sd]=state.startDate.split("-").map(Number);
+  const now=new Date();
+  const todayOrdinal=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  const startOrdinal=Date.UTC(sy,sm-1,sd);
+  const todayIndex=Math.floor((todayOrdinal-startOrdinal)/86400000);
+  if(todayIndex<0 || todayIndex>=294){indicator.hidden=true;return;}
   const week=Math.floor(todayIndex/7);
   const day=todayIndex%7;
   indicator.textContent=`S${week} + ${day} j`;
@@ -153,3 +157,5 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventL
 
 // Actualise le repère semaine/jour même si le calendrier reste ouvert.
 setInterval(updateWeekProgress,60000);
+window.addEventListener("pageshow",updateWeekProgress);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden) updateWeekProgress();});
