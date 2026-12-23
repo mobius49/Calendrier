@@ -18,3 +18,5 @@ Publication sur GitHub Pages :
 5. Ouvrez l'adresse GitHub Pages sur Android puis utilisez le menu du navigateur > Installer l'application / Ajouter à l'écran d'accueil.
 
 Les données sont enregistrées localement dans le navigateur de l'appareil. Utilisez « Sauvegarder » pour exporter un fichier JSON et « Ouvrir une sauvegarde » pour le restaurer sur un autre appareil.
+
+Version 5 : numérotation du calendrier de S1 à S42. Le repère flottant affiche le numéro de la semaine précédente (S0 à S41) et conserve le décompte des jours dans la semaine actuelle. Cache service worker renouvelé : calendrier-cache-v5.

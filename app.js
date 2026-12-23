@@ -68,7 +68,7 @@ function showCalendar({scrollToCurrent=false}={}){
       cell.setAttribute("aria-label",`${fmt(date)}${isMilestone?`: Repère J+280${milestone.text?`: ${milestone.text}`:""}`:""}${events.length?`: ${events.map(e=>e.title).join(", ")}`:""}`);
       row.appendChild(cell);
     }
-    const number=document.createElement("div");number.className="week-number"+(currentWeek?" current-week-number":"");number.textContent=`S${w}`;row.appendChild(number);weeks.appendChild(row);
+    const number=document.createElement("div");number.className="week-number"+(currentWeek?" current-week-number":"");number.textContent=`S${w+1}`;row.appendChild(number);weeks.appendChild(row);
   }
   if(scrollToCurrent){
     const currentWeekIndex=Math.min(41,Math.max(0,Math.floor(todayIndex/7)));
