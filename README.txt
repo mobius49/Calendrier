@@ -1,19 +1,21 @@
 CALENDRIER — PWA
-VERSION 6.0
+VERSION 6.1
 
-Cette version reprend les fonctionnalités de la v5 et actualise l’identification
-de version ainsi que le cache du service worker.
+Cette version reprend toutes les fonctionnalités de la v6 et ajoute une seconde ligne
+au repère flottant. L’identification de version et le cache du service worker sont actualisés.
 
 NUMÉROTATION ET REPÈRE FLOTTANT
 - Le calendrier comporte 42 semaines numérotées de S1 à S42.
-- Le repère flottant affiche le numéro de la semaine précédente (N-1).
-- Le nombre de jours correspond à la semaine actuelle et commence à 0 :
-  lundi = + 0 j, mardi = + 1 j, mercredi = + 2 j, jeudi = + 3 j,
-  vendredi = + 4 j, samedi = + 5 j, dimanche = + 6 j.
-- Exemple : pendant la semaine S12, le mercredi, le repère affiche
-  « S11 + 2 j ». Au tout début du calendrier, il affiche « S0 + 0 j ».
-- Le repère est actualisé à l’ouverture, au retour dans l’application et
-  périodiquement ; il est masqué en dehors des 42 semaines.
+- Première ligne (SA) : conserve le calcul existant, avec le numéro de la semaine
+  précédente (N-1) et le jour courant de 0 à 6.
+- Deuxième ligne (SG) : même principe, mais le compteur commence à « S1 + 0 j »
+  exactement 20 jours après la date de départ choisie dans le calendrier.
+- Exemple : pendant la semaine S12, le mercredi, la première ligne affiche
+  « S11 + 2 j SA ».
+- Vingt jours après la date de départ, la deuxième ligne affiche
+  « S1 + 0 j SG ».
+- Les deux lignes sont actualisées à l’ouverture, au retour dans l’application
+  et périodiquement ; le repère reste masqué en dehors des 42 semaines.
 
 FONCTIONNALITÉS CONSERVÉES
 - Calendrier de 42 semaines à partir de la date de départ choisie.
@@ -26,18 +28,18 @@ FONCTIONNALITÉS CONSERVÉES
 - Affichage adapté au mobile et installation comme PWA.
 
 FICHIERS
-- index.html : structure de l’application et version 6.0.
+- index.html : structure de l’application et version 6.1.
 - styles.css : présentation.
 - app.js : calendrier et interactions.
 - manifest.webmanifest : configuration de l’installation PWA.
-- sw.js : fonctionnement hors connexion et cache calendrier-cache-v6.
+- sw.js : fonctionnement hors connexion et cache calendrier-cache-v6-1.
 - icons/ : icônes de l’application.
 
 MISE À JOUR SUR GITHUB PAGES
 1. Décompressez l’archive.
 2. Remplacez les anciens fichiers du dépôt par le contenu du dossier Calendrier.
    Le fichier index.html doit se trouver à la racine publiée du dépôt.
-3. Vérifiez que sw.js contient « calendrier-cache-v6 ».
+3. Vérifiez que sw.js contient « calendrier-cache-v6-1 ».
 4. Attendez la fin du déploiement GitHub Pages.
 5. Fermez complètement l’application installée, puis rouvrez-la avec une
    connexion Internet pour que le nouveau service worker récupère les fichiers.

@@ -1,5 +1,5 @@
-// Version de l’application : 6.0
-const APP_VERSION = "6.0";
+// Version de l’application : 6.1
+const APP_VERSION = "6.1";
 const $ = (id) => document.getElementById(id);
 const STORAGE_KEY = "calendrier_pwa_v1";
 let state = null;
@@ -32,11 +32,16 @@ function updateWeekProgress(){
   const startOrdinal=Date.UTC(sy,sm-1,sd);
   const todayIndex=Math.floor((todayOrdinal-startOrdinal)/86400000);
   if(todayIndex<0 || todayIndex>=294){indicator.hidden=true;return;}
-  // Les lignes du calendrier sont numérotées S1 à S42 ; le repère affiche
-  // volontairement la semaine précédente (N-1) et le jour courant de 0 à 6.
-  const week=Math.floor(todayIndex/7);
-  const day=todayIndex%7;
-  indicator.textContent=`S${week} + ${day} j`;
+  // SA : calcul actuel, avec la semaine précédente (N-1).
+  const saWeek=Math.floor(todayIndex/7);
+  const saDay=todayIndex%7;
+
+  // SG : le compteur démarre à S1 + 0 j, vingt jours après la date choisie.
+  const sgIndex=todayIndex-20;
+  const sgWeek=Math.floor(sgIndex/7)+1;
+  const sgDay=((sgIndex%7)+7)%7;
+
+  indicator.textContent=`S${saWeek} + ${saDay} j SA\nS${sgWeek} + ${sgDay} j SG`;
   indicator.hidden=false;
 }
 
