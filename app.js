@@ -1,5 +1,5 @@
-// Version de l’application : 6.1
-const APP_VERSION = "6.1";
+// Version de l’application : 6.2
+const APP_VERSION = "6.2";
 const $ = (id) => document.getElementById(id);
 const STORAGE_KEY = "calendrier_pwa_v1";
 let state = null;
@@ -41,7 +41,7 @@ function updateWeekProgress(){
   const sgWeek=Math.floor(sgIndex/7)+1;
   const sgDay=((sgIndex%7)+7)%7;
 
-  indicator.textContent=`S${saWeek} + ${saDay} j SA\nS${sgWeek} + ${sgDay} j SG`;
+  indicator.textContent=`${saWeek} SA + ${saDay} J\n${sgWeek} SG + ${sgDay} J`;
   indicator.hidden=false;
 }
 
